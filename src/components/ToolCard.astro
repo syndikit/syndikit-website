@@ -1,0 +1,65 @@
+---
+interface Props {
+  name: string;
+  description: string;
+  href?: string;
+  ctaLabel?: string;
+  badge: string;
+  badgeActive?: boolean;
+  muted?: boolean;
+  animationDelay?: string;
+}
+
+const {
+  name,
+  description,
+  href,
+  ctaLabel = 'Jetzt nutzen',
+  badge,
+  badgeActive = false,
+  muted = false,
+  animationDelay,
+} = Astro.props;
+---
+
+<div
+  data-animate
+  class:list={[
+    'bg-white border border-slate-100 rounded-2xl p-8 flex flex-col gap-6',
+    muted && 'opacity-50',
+  ]}
+  style={animationDelay ? `transition-delay: ${animationDelay}` : undefined}
+>
+  <div class="flex items-start justify-between gap-4">
+    <h3 class="text-2xl font-bold text-slate-900">{name}</h3>
+    <span
+      class:list={[
+        'shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full',
+        badgeActive
+          ? 'bg-green-50 text-green-700'
+          : 'bg-slate-100 text-slate-500',
+      ]}
+    >
+      {badgeActive && (
+        <span class="inline-block w-1.5 h-1.5 rounded-full bg-green-500 mr-1 align-middle"></span>
+      )}
+      {badge}
+    </span>
+  </div>
+
+  <p class="text-slate-500 leading-relaxed">{description}</p>
+
+  {href && (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="mt-auto text-brand font-semibold hover:text-brand-dark transition-colors flex items-center gap-1"
+    >
+      {ctaLabel}
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M3 11L11 3M11 3H5.5M11 3V8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+  )}
+</div>
