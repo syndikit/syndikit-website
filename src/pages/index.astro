@@ -1,0 +1,63 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ToolCard from '../components/ToolCard.astro';
+---
+
+<Layout>
+  <!-- Hero -->
+  <section class="w-full min-h-[80vh] flex items-center justify-center px-6 py-32">
+    <div class="max-w-3xl mx-auto text-center space-y-8">
+      <h1 class="text-[clamp(2rem,8vw,3.75rem)] font-bold leading-tight tracking-tight text-slate-900">
+        Tools für solidarische<br />Selbstverwaltung.
+      </h1>
+      <p class="text-xl text-slate-500 max-w-xl mx-auto leading-relaxed">
+        SyndiKit entwickelt Open-Source-Software für Hausprojekte
+        im Umfeld des Mietshäuser Syndikats.
+      </p>
+      <div>
+        <a
+          href="https://fairshare.syndikit.de"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 bg-brand text-white font-semibold px-8 py-4 rounded-full hover:bg-brand-dark transition-colors"
+        >
+          FairShare entdecken
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M3 13L13 3M13 3H7M13 3V9" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tools -->
+  <section class="w-full py-24 px-6 bg-slate-50">
+    <div class="max-w-3xl mx-auto space-y-10">
+      <p
+        data-animate
+        class="text-sm font-semibold text-slate-400 tracking-widest uppercase"
+      >
+        Unsere Tools
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <ToolCard
+          name="FairShare"
+          description="Faire Aufteilung von Gemeinschaftskosten in Hausprojekten. Jede Person gibt ihr Gebot ab — niemand sieht die Zahlen der anderen. Zero-Knowledge."
+          href="https://fairshare.syndikit.de"
+          ctaLabel="Jetzt nutzen"
+          badge="Aktiv"
+          badgeActive
+          animationDelay="0.1s"
+        />
+        <ToolCard
+          name="Weitere Tools"
+          description="Wir arbeiten an mehr Software für solidarische Strukturen. Schau wieder vorbei oder folge uns auf GitHub."
+          badge="Demnächst"
+          muted
+          animationDelay="0.2s"
+        />
+      </div>
+    </div>
+  </section>
+</Layout>
